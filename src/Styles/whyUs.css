@@ -1,0 +1,104 @@
+.whyus_section {
+  background: #efe7d8;
+  padding: 100px 24px;
+  border-top: 1px solid rgba(46, 42, 36, 0.08);
+}
+
+.whyus_wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.whyus_eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #96692b;
+  font-weight: 700;
+  border: 1px solid rgba(46, 42, 36, 0.15);
+  padding: 8px 18px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  background: #fff;
+}
+
+.whyus_heading {
+  font-size: clamp(26px, 3.6vw, 38px);
+  color: #2e2a24;
+  margin-bottom: 18px;
+}
+
+.whyus_desc {
+  color: #7c7266;
+  font-size: 15px;
+  margin-bottom: 26px;
+  max-width: 480px;
+}
+
+.whyus_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.whyus_list li {
+  color: #2e2a24;
+  font-size: 14.5px;
+  padding: 10px 0 10px 26px;
+  position: relative;
+  border-bottom: 1px solid rgba(46, 42, 36, 0.08);
+}
+
+.whyus_list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #b8863e;
+  font-weight: 700;
+}
+
+.whyus_stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.whyus_stat-card {
+  background: #ffffff;
+  border: 1px solid rgba(46, 42, 36, 0.1);
+  border-radius: 6px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.whyus_stat-num {
+  display: block;
+  font-size: 34px;
+  color: #b8863e;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.whyus_stat-label {
+  font-size: 12.5px;
+  color: #7c7266;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+  .whyus_wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .whyus_section {
+    padding: 70px 20px;
+  }
+}
