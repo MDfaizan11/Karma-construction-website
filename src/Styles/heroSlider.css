@@ -1,84 +1,282 @@
 .hero_slider {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+
   width: 100%;
   height: 100%;
+
   overflow: hidden;
+
   z-index: 0;
 }
 
 .hero_slide {
   position: absolute;
   inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-repeat: no-repeat;
+
+  /*
+    Cover fills the entire hero area.
+    Individual positioning is controlled by
+    --desktop-position and --mobile-position.
+  */
   background-size: cover;
-  background-position: center;
+
+  background-position: var(--desktop-position, center 15%);
+
   opacity: 0;
+
   transition: opacity 1.2s ease-in-out;
+
+  will-change: opacity;
 }
+
+/* Active slide */
 
 .hero_slide-active {
   opacity: 1;
 }
 
+/* =========================================================
+   LEFT / RIGHT ARROWS
+========================================================= */
+
 .hero_slider-arrow {
   position: absolute;
+
   top: 50%;
+
   transform: translateY(-50%);
+
   z-index: 5;
+
   width: 44px;
   height: 44px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   border-radius: 50%;
+
   border: 1px solid rgba(255, 255, 255, 0.5);
+
   background: rgba(46, 42, 36, 0.35);
+
   backdrop-filter: blur(6px);
-  color: #fff;
-  font-size: 24px;
+  -webkit-backdrop-filter: blur(6px);
+
+  color: #ffffff;
+
+  font-size: 30px;
+  font-family: Arial, sans-serif;
+
   line-height: 1;
+
   cursor: pointer;
-  transition: background 0.2s ease;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
+/* Arrow hover */
+
 .hero_slider-arrow:hover {
-  background: rgba(184, 134, 62, 0.7);
+  background: rgba(184, 134, 62, 0.85);
+
+  transform: translateY(-50%) scale(1.05);
 }
+
+/* Left arrow */
 
 .hero_slider-arrow-left {
   left: 24px;
 }
 
+/* Right arrow */
+
 .hero_slider-arrow-right {
   right: 24px;
 }
 
+/* =========================================================
+   DOTS
+========================================================= */
+
 .hero_slider-dots {
   position: absolute;
-  bottom: 28px;
+
   left: 50%;
+  bottom: 28px;
+
   transform: translateX(-50%);
+
   z-index: 5;
+
   display: flex;
+  align-items: center;
+
   gap: 10px;
 }
+
+/* Normal dot */
 
 .hero_slider-dot {
   width: 9px;
   height: 9px;
-  border-radius: 50%;
+
+  padding: 0;
+
   border: none;
-  background: rgba(255, 255, 255, 0.5);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.55);
+
   cursor: pointer;
-  transition: all 0.25s ease;
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
 }
+
+/* Dot hover */
+
+.hero_slider-dot:hover {
+  transform: scale(1.15);
+
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Active dot */
 
 .hero_slider-dot-active {
-  background: #b8863e;
   width: 24px;
+
   border-radius: 100px;
+
+  background: #b8863e;
 }
 
+/* =========================================================
+   LARGE DESKTOP
+   1200px+
+========================================================= */
+
+@media (min-width: 1200px) {
+  .hero_slide {
+    /*
+      The ceiling is normally near the top
+      of the room image.
+
+      10%-20% keeps more of it visible.
+    */
+    background-position: var(--desktop-position, center 15%);
+
+    background-size: cover;
+  }
+
+  .hero_slider-arrow {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero_slider-arrow-left {
+    left: 26px;
+  }
+
+  .hero_slider-arrow-right {
+    right: 26px;
+  }
+
+  .hero_slider-dots {
+    bottom: 30px;
+  }
+}
+
+/* =========================================================
+   LAPTOP / TABLET LANDSCAPE
+   769px - 1199px
+========================================================= */
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .hero_slide {
+    background-position: var(--desktop-position, center 18%);
+
+    background-size: cover;
+  }
+
+  .hero_slider-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero_slider-arrow-left {
+    left: 20px;
+  }
+
+  .hero_slider-arrow-right {
+    right: 20px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   0px - 600px
+========================================================= */
+
 @media (max-width: 600px) {
+  .hero_slide {
+    /*
+      Mobile version.
+      Keep the full room composition.
+    */
+    background-position: var(--mobile-position, center center);
+
+    background-size: cover;
+  }
+
+  /*
+    Hide arrows on mobile.
+  */
   .hero_slider-arrow {
     display: none;
+  }
+
+  /*
+    Move dots slightly upward on mobile.
+  */
+  .hero_slider-dots {
+    bottom: 20px;
+
+    gap: 8px;
+  }
+
+  .hero_slider-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hero_slider-dot-active {
+    width: 22px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   0px - 380px
+========================================================= */
+
+@media (max-width: 380px) {
+  .hero_slider-dots {
+    bottom: 16px;
   }
 }

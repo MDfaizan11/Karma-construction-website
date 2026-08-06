@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../Styles/services.css";
 
 import g1 from "../assets/985231165414152.jpg";
@@ -6,6 +6,7 @@ import g2 from "../assets/2533343537135598.jpg";
 import g3 from "../assets/Bed wall design.jpg";
 import g4 from "../assets/False Ceiling Designs 🔥🏠.jpg";
 import g5 from "../assets/Master bedroom design- Designed by Mona Interiors_.jpg";
+import pvcCeiling from "../assets/Modern Luxury Bedroom Design _ Black and Beige Aesthetic _Chic Master Suite.jpg";
 
 const servicesData = [
   {
@@ -38,42 +39,150 @@ const servicesData = [
     img: g5,
     size: "large",
   },
+  {
+    title: "PVC Ceiling",
+    desc: "Durable, moisture-resistant PVC panels for stylish and low-maintenance interiors.",
+    img: pvcCeiling,
+    size: "small",
+  },
 ];
 
 function Services() {
-  return (
-    <section className="services_section" id="services">
-      <div className="services_wrap">
-        <div className="services_head">
-          <span className="services_eyebrow">What We Build</span>
-          <h2 className="services_heading">False Ceiling Services</h2>
-          <p className="services_subtext">
-            From a single-room POP border to a full designer ceiling with
-            layered lighting — we handle every stage on site.
-          </p>
-        </div>
+  const [selectedImage, setSelectedImage] = useState(null);
 
-        <div className="services_grid">
-          {servicesData.map((item, i) => (
-            <div
-              className={`services_card services_card-${item.size}`}
-              key={i}
-              style={{ backgroundImage: `url(${item.img})` }}
-            >
-              <div className="services_card-overlay"></div>
-              <span className="services_card-num">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="services_card-text">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-                <span className="services_card-link">View Details →</span>
+  // Close lightbox with ESC key
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedImage(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Prevent page scrolling while image is open
+  useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedImage]);
+
+  return (
+    <>
+      <section className="services_section" id="services">
+        <div className="services_wrap">
+          {/* =========================
+              HEADING
+          ========================= */}
+          <div className="services_head">
+            <span className="services_eyebrow">What We Build</span>
+
+            <h2 className="services_heading">False Ceiling Services</h2>
+
+            <p className="services_subtext">
+              From a single-room POP border to a full designer ceiling with
+              layered lighting — we handle every stage on site.
+            </p>
+          </div>
+
+          {/* =========================
+              SERVICE CARDS
+          ========================= */}
+          <div className="services_grid">
+            {servicesData.map((item, i) => (
+              <div
+                className={`services_card services_card-${item.size}`}
+                key={i}
+                onClick={() => setSelectedImage(item)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    setSelectedImage(item);
+                  }
+                }}
+              >
+                {/* Image */}
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="services_card-image"
+                />
+
+                {/* Dark overlay */}
+                <div className="services_card-overlay"></div>
+
+                {/* Number */}
+                <span className="services_card-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                {/* Card content */}
+                <div className="services_card-text">
+                  <h3>{item.title}</h3>
+
+                  <p>{item.desc}</p>
+
+                  <span className="services_card-link">View Image →</span>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* =====================================================
+          FULL SCREEN IMAGE LIGHTBOX
+      ===================================================== */}
+
+      {selectedImage && (
+        <div
+          className="services_lightbox"
+          onClick={() => setSelectedImage(null)}
+        >
+          {/* Close Button */}
+          <button
+            type="button"
+            className="services_lightbox-close"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedImage(null);
+            }}
+            aria-label="Close image"
+          >
+            ×
+          </button>
+
+          {/* Image Container */}
+          <div
+            className="services_lightbox-content"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={selectedImage.img}
+              alt={selectedImage.title}
+              className="services_lightbox-image"
+            />
+
+            {/* Image title */}
+            <div className="services_lightbox-caption">
+              <h3>{selectedImage.title}</h3>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

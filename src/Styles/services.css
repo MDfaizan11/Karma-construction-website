@@ -1,3 +1,7 @@
+/* =========================================================
+   SERVICES SECTION
+========================================================= */
+
 .services_section {
   background: #f7f1e7;
   padding: 110px 24px;
@@ -8,6 +12,10 @@
   margin: 0 auto;
 }
 
+/* =========================================================
+   HEADING
+========================================================= */
+
 .services_head {
   max-width: 620px;
   margin-bottom: 56px;
@@ -15,112 +23,213 @@
 
 .services_eyebrow {
   display: inline-block;
+
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+
   color: #96692b;
+
   font-weight: 700;
+
   border: 1px solid rgba(46, 42, 36, 0.15);
+
   padding: 8px 18px;
+
   border-radius: 100px;
+
   margin-bottom: 20px;
+
   background: #fff;
 }
 
 .services_heading {
   font-size: clamp(28px, 4vw, 42px);
+
   color: #2e2a24;
-  margin-bottom: 14px;
+
+  margin: 0 0 14px;
 }
 
 .services_subtext {
   color: #7c7266;
+
   font-size: 15.5px;
+
   max-width: 560px;
+
+  line-height: 1.6;
+
+  margin: 0;
 }
 
-/* ===== Image card grid ===== */
+/* =========================================================
+   IMAGE CARD GRID
+========================================================= */
+
 .services_grid {
   display: grid;
+
   grid-template-columns: repeat(4, 1fr);
+
   grid-auto-rows: 130px;
+
   gap: 18px;
 }
+
+/* Large cards */
 
 .services_card-large {
   grid-column: span 2;
   grid-row: span 3;
 }
 
+/* Small cards */
+
 .services_card-small {
   grid-column: span 2;
   grid-row: span 2;
 }
 
+/* =========================================================
+   CARD
+========================================================= */
+
 .services_card {
   position: relative;
+
   border-radius: 12px;
+
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
+
   cursor: pointer;
+
   display: flex;
+
   flex-direction: column;
+
   justify-content: flex-end;
-  transition: transform 0.4s ease;
+
+  background: #2e2a24;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
+
+/* Card hover */
 
 .services_card:hover {
   transform: translateY(-6px);
+
+  box-shadow: 0 18px 40px rgba(46, 42, 36, 0.18);
 }
+
+/* =========================================================
+   CARD IMAGE
+========================================================= */
+
+.services_card-image {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: transform 0.6s ease;
+}
+
+/* Image zoom on hover */
+
+.services_card:hover .services_card-image {
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   CARD OVERLAY
+========================================================= */
 
 .services_card-overlay {
   position: absolute;
+
   inset: 0;
+
+  z-index: 1;
+
   background: linear-gradient(
     180deg,
     rgba(46, 42, 36, 0) 30%,
     rgba(46, 42, 36, 0.55) 75%,
     rgba(46, 42, 36, 0.88) 100%
   );
+
   transition: background 0.4s ease;
 }
 
 .services_card:hover .services_card-overlay {
   background: linear-gradient(
     180deg,
-    rgba(184, 134, 62, 0.05) 0%,
+    rgba(184, 134, 62, 0.08) 0%,
     rgba(46, 42, 36, 0.6) 55%,
-    rgba(46, 42, 36, 0.92) 100%
+    rgba(46, 42, 36, 0.94) 100%
   );
 }
 
+/* =========================================================
+   CARD NUMBER
+========================================================= */
+
 .services_card-num {
   position: absolute;
+
   top: 18px;
   right: 20px;
+
   z-index: 2;
+
   font-size: 13px;
+
   font-weight: 700;
+
   color: #fff;
+
   background: rgba(255, 255, 255, 0.15);
+
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
   padding: 6px 12px;
+
   border-radius: 100px;
+
   letter-spacing: 0.05em;
 }
 
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
 .services_card-text {
   position: relative;
+
   z-index: 2;
+
   padding: 24px;
+
   color: #fff;
 }
 
 .services_card-text h3 {
   font-size: clamp(17px, 1.6vw, 21px);
+
   font-weight: 600;
-  margin-bottom: 8px;
+
+  margin: 0 0 8px;
 }
 
 .services_card-large .services_card-text h3 {
@@ -129,49 +238,338 @@
 
 .services_card-text p {
   font-size: 13.5px;
+
   opacity: 0.85;
+
   max-width: 320px;
-  margin-bottom: 14px;
+
+  margin: 0 0 14px;
+
   line-height: 1.5;
 }
 
+/* =========================================================
+   VIEW IMAGE LINK
+========================================================= */
+
 .services_card-link {
   display: inline-flex;
+
   font-size: 13px;
+
   font-weight: 700;
+
   color: #e3c083;
+
   opacity: 0;
+
   transform: translateY(6px);
-  transition: all 0.3s ease;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .services_card:hover .services_card-link {
   opacity: 1;
+
   transform: translateY(0);
 }
+
+/* =========================================================
+   FULL SCREEN LIGHTBOX
+========================================================= */
+
+.services_lightbox {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  z-index: 99999;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  background: rgba(0, 0, 0, 0.92);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  animation: servicesLightboxFade 0.25s ease;
+}
+
+/* =========================================================
+   LIGHTBOX CONTENT
+========================================================= */
+
+.services_lightbox-content {
+  position: relative;
+
+  max-width: 1400px;
+
+  max-height: 92vh;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  animation: servicesImageZoom 0.3s ease;
+}
+
+/* =========================================================
+   FULL IMAGE
+========================================================= */
+
+.services_lightbox-image {
+  display: block;
+
+  max-width: 100%;
+
+  max-height: 85vh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 8px;
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.services_lightbox-close {
+  position: fixed;
+
+  top: 24px;
+  right: 28px;
+
+  z-index: 100000;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #fff;
+
+  font-size: 34px;
+
+  font-weight: 300;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Close hover */
+
+.services_lightbox-close:hover {
+  background: #b8863e;
+
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   LIGHTBOX CAPTION
+========================================================= */
+
+.services_lightbox-caption {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 18px;
+
+  transform: translateX(-50%);
+
+  padding: 10px 22px;
+
+  border-radius: 100px;
+
+  background: rgba(0, 0, 0, 0.6);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  white-space: nowrap;
+}
+
+.services_lightbox-caption h3 {
+  margin: 0;
+
+  color: #fff;
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes servicesLightboxFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes servicesImageZoom {
+  from {
+    opacity: 0;
+
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
 
 @media (max-width: 960px) {
   .services_grid {
     grid-template-columns: repeat(2, 1fr);
+
     grid-auto-rows: 220px;
   }
+
   .services_card-large,
   .services_card-small {
     grid-column: span 2;
+
     grid-row: span 1;
   }
 }
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media (max-width: 600px) {
   .services_section {
     padding: 70px 20px;
   }
+
   .services_grid {
     grid-template-columns: 1fr;
-    grid-auto-rows: 200px;
+
+    grid-auto-rows: 260px;
+
+    gap: 16px;
   }
-  .services_card-large {
+
+  .services_card-large,
+  .services_card-small {
+    grid-column: span 1;
+
     grid-row: span 1;
+
     height: 260px;
+  }
+
+  .services_card-text {
+    padding: 20px;
+  }
+
+  /*
+    On mobile, always show View Image.
+    There is no hover on most phones.
+  */
+  .services_card-link {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+  /* Lightbox */
+
+  .services_lightbox {
+    padding: 20px;
+  }
+
+  .services_lightbox-content {
+    max-width: 100%;
+
+    max-height: 90vh;
+  }
+
+  .services_lightbox-image {
+    max-width: 100%;
+
+    max-height: 78vh;
+
+    border-radius: 6px;
+  }
+
+  /* Close button */
+
+  .services_lightbox-close {
+    top: 14px;
+
+    right: 14px;
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 30px;
+  }
+
+  /* Caption */
+
+  .services_lightbox-caption {
+    bottom: 10px;
+
+    max-width: 90%;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+  .services_lightbox-caption h3 {
+    font-size: 13px;
   }
 }

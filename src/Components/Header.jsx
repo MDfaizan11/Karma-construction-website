@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../Styles/header.css";
 import logo from "../assets/logo.png";
-
+import { NavLink } from "react-router-dom";
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -19,9 +19,9 @@ function Header() {
             </a>
           </li>
           <li>
-            <a href="/about" onClick={() => setMenuOpen(false)}>
+            <NavLink to="/about" onClick={() => setMenuOpen(false)}>
               About
-            </a>
+            </NavLink>
           </li>
           <li>
             <a href="/gallery" onClick={() => setMenuOpen(false)}>

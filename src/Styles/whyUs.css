@@ -1,104 +1,790 @@
+/* =========================================================
+   WHY US SECTION
+========================================================= */
+
 .whyus_section {
+  position: relative;
+
   background: #efe7d8;
-  padding: 100px 24px;
+
+  padding: 115px 24px;
+
+  overflow: hidden;
+
   border-top: 1px solid rgba(46, 42, 36, 0.08);
 }
 
+/* Decorative background circle */
+
+.whyus_section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  border-radius: 50%;
+
+  top: -280px;
+  right: -180px;
+
+  border: 1px solid rgba(184, 134, 62, 0.12);
+
+  pointer-events: none;
+}
+
+/* Another decorative circle */
+
+.whyus_section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  bottom: -180px;
+  left: -150px;
+
+  background: rgba(184, 134, 62, 0.05);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   MAIN WRAPPER
+========================================================= */
+
 .whyus_wrap {
+  position: relative;
+
+  z-index: 1;
+
   max-width: 1200px;
+
   margin: 0 auto;
+
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 60px;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
   align-items: center;
 }
 
-.whyus_eyebrow {
-  display: inline-block;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #96692b;
-  font-weight: 700;
-  border: 1px solid rgba(46, 42, 36, 0.15);
-  padding: 8px 18px;
-  border-radius: 100px;
-  margin-bottom: 20px;
-  background: #fff;
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.whyus_content {
+  max-width: 580px;
 }
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.whyus_eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  font-size: 11px;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+
+  color: #96692b;
+
+  font-weight: 800;
+
+  border: 1px solid rgba(46, 42, 36, 0.14);
+
+  padding: 9px 17px;
+
+  border-radius: 100px;
+
+  margin-bottom: 22px;
+
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Small gold dot */
+
+.whyus_eyebrow::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #b8863e;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
 
 .whyus_heading {
-  font-size: clamp(26px, 3.6vw, 38px);
+  margin: 0 0 22px;
+
   color: #2e2a24;
-  margin-bottom: 18px;
+
+  font-size: clamp(34px, 4.2vw, 54px);
+
+  line-height: 1.08;
+
+  letter-spacing: -0.035em;
+
+  font-weight: 500;
 }
+
+.whyus_heading span {
+  color: #b8863e;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
 
 .whyus_desc {
-  color: #7c7266;
+  max-width: 540px;
+
+  margin: 0 0 30px;
+
+  color: #71685d;
+
   font-size: 15px;
-  margin-bottom: 26px;
-  max-width: 480px;
+
+  line-height: 1.8;
 }
 
-.whyus_list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.whyus_benefits {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0;
+
+  max-width: 530px;
 }
 
-.whyus_list li {
+.whyus_benefit {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-height: 50px;
+
+  border-bottom: 1px solid rgba(46, 42, 36, 0.1);
+
+  transition:
+    padding-left 0.25s ease,
+    background 0.25s ease;
+}
+
+.whyus_benefit:first-child {
+  border-top: 1px solid rgba(46, 42, 36, 0.1);
+}
+
+.whyus_benefit:hover {
+  padding-left: 7px;
+}
+
+/* Check circle */
+
+.whyus_check {
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #b8863e;
+
+  color: #fff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+/* Benefit text */
+
+.whyus_benefit-text {
+  color: #39342d;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+}
+
+/* =========================================================
+   TRUST LINE
+========================================================= */
+
+.whyus_trust {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-top: 30px;
+}
+
+.whyus_trust-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #2e2a24;
+
+  color: #e3c083;
+
+  font-size: 15px;
+
+  font-weight: 800;
+}
+
+.whyus_trust div:last-child {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.whyus_trust strong {
   color: #2e2a24;
-  font-size: 14.5px;
-  padding: 10px 0 10px 26px;
-  position: relative;
-  border-bottom: 1px solid rgba(46, 42, 36, 0.08);
-}
 
-.whyus_list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #b8863e;
+  font-size: 13px;
+
   font-weight: 700;
 }
+
+.whyus_trust span {
+  color: #83786b;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
+.whyus_visual {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+
+  position: relative;
+}
+
+/* =========================================================
+   EXPERIENCE CARD
+========================================================= */
+
+.whyus_experience-card {
+  position: relative;
+
+  min-height: 315px;
+
+  padding: 32px;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  background: linear-gradient(145deg, #332e27 0%, #24211d 100%);
+
+  box-shadow: 0 25px 60px rgba(46, 42, 36, 0.16);
+
+  color: #fff;
+}
+
+/* Decorative gold circle */
+
+.whyus_experience-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 250px;
+  height: 250px;
+
+  border-radius: 50%;
+
+  right: -90px;
+  top: -100px;
+
+  border: 1px solid rgba(227, 192, 131, 0.2);
+}
+
+/* Second decorative circle */
+
+.whyus_experience-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  right: -40px;
+  top: -50px;
+
+  border: 1px solid rgba(227, 192, 131, 0.12);
+}
+
+/* =========================================================
+   EXPERIENCE TOP
+========================================================= */
+
+.whyus_experience-top {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  color: #c8bba8;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.17em;
+}
+
+.whyus_experience-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #b8863e;
+
+  box-shadow: 0 0 0 5px rgba(184, 134, 62, 0.12);
+}
+
+/* =========================================================
+   BIG NUMBER
+========================================================= */
+
+.whyus_big-number {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 30px;
+
+  color: #e3c083;
+
+  font-size: clamp(80px, 10vw, 125px);
+
+  line-height: 0.85;
+
+  font-weight: 500;
+
+  letter-spacing: -0.06em;
+}
+
+.whyus_big-number span {
+  font-size: 0.45em;
+
+  vertical-align: top;
+
+  margin-left: 4px;
+}
+
+/* Experience heading */
+
+.whyus_experience-card h3 {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 18px 0 9px;
+
+  color: #fff;
+
+  font-size: 22px;
+
+  font-weight: 500;
+}
+
+/* Experience description */
+
+.whyus_experience-card p {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 430px;
+
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.63);
+
+  font-size: 12.5px;
+
+  line-height: 1.6;
+}
+
+/* =========================================================
+   GOLD LINE
+========================================================= */
+
+.whyus_line {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  height: 1px;
+
+  margin: 25px 0 15px;
+
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* =========================================================
+   EXPERIENCE BOTTOM
+========================================================= */
+
+.whyus_experience-bottom {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  color: #9d9386;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
 
 .whyus_stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 12px;
 }
 
 .whyus_stat-card {
-  background: #ffffff;
-  border: 1px solid rgba(46, 42, 36, 0.1);
-  border-radius: 6px;
-  padding: 30px 20px;
+  position: relative;
+
+  min-height: 125px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
   text-align: center;
+
+  padding: 18px 10px;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  border: 1px solid rgba(46, 42, 36, 0.09);
+
+  border-radius: 12px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
-.whyus_stat-num {
-  display: block;
-  font-size: 34px;
-  color: #b8863e;
-  font-weight: 600;
-  margin-bottom: 6px;
+.whyus_stat-card:hover {
+  transform: translateY(-5px);
+
+  background: #fff;
+
+  box-shadow: 0 15px 35px rgba(46, 42, 36, 0.1);
 }
+
+/* Number */
+
+.whyus_stat-number {
+  display: block;
+
+  color: #b8863e;
+
+  font-size: clamp(24px, 2.5vw, 31px);
+
+  line-height: 1;
+
+  font-weight: 600;
+
+  margin-bottom: 9px;
+}
+
+/* Label */
 
 .whyus_stat-label {
-  font-size: 12.5px;
-  color: #7c7266;
+  display: block;
+
+  color: #766d62;
+
+  font-size: 9px;
+
+  line-height: 1.35;
+
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+
+  letter-spacing: 0.06em;
 }
 
-@media (max-width: 900px) {
+/* Gold line */
+
+.whyus_stat-line {
+  width: 20px;
+
+  height: 2px;
+
+  margin-top: 12px;
+
+  background: #b8863e;
+
+  border-radius: 100px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
   .whyus_wrap {
-    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .whyus_heading {
+    font-size: clamp(32px, 4.5vw, 46px);
+  }
+
+  .whyus_experience-card {
+    min-height: 300px;
+
+    padding: 28px;
+  }
+
+  .whyus_stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* =========================================================
+   900px
+========================================================= */
+
+@media (max-width: 900px) {
+  .whyus_section {
+    padding: 90px 24px;
+  }
+
+  .whyus_wrap {
+    grid-template-columns: 1fr;
+
+    gap: 55px;
+  }
+
+  .whyus_content {
+    max-width: 700px;
+  }
+
+  .whyus_desc {
+    max-width: 650px;
+  }
+
+  .whyus_visual {
+    max-width: 700px;
+
+    width: 100%;
+
+    margin: 0 auto;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 600px) {
   .whyus_section {
-    padding: 70px 20px;
+    padding: 75px 20px;
+  }
+
+  /* Heading */
+
+  .whyus_eyebrow {
+    margin-bottom: 18px;
+
+    font-size: 10px;
+
+    padding: 8px 14px;
+  }
+
+  .whyus_heading {
+    font-size: 34px;
+
+    line-height: 1.08;
+
+    margin-bottom: 18px;
+  }
+
+  .whyus_desc {
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 24px;
+  }
+
+  /* Benefits */
+
+  .whyus_benefit {
+    min-height: 55px;
+
+    gap: 11px;
+  }
+
+  .whyus_benefit-text {
+    font-size: 13px;
+  }
+
+  .whyus_check {
+    width: 22px;
+    height: 22px;
+
+    font-size: 11px;
+  }
+
+  /* Trust */
+
+  .whyus_trust {
+    margin-top: 25px;
+  }
+
+  /* Experience card */
+
+  .whyus_experience-card {
+    min-height: 290px;
+
+    padding: 25px;
+
+    border-radius: 15px;
+  }
+
+  .whyus_big-number {
+    font-size: 85px;
+
+    margin-top: 28px;
+  }
+
+  .whyus_experience-card h3 {
+    font-size: 20px;
+  }
+
+  .whyus_experience-card p {
+    font-size: 12px;
+  }
+
+  /* Stats */
+
+  .whyus_stats {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+  }
+
+  .whyus_stat-card {
+    min-height: 115px;
+
+    border-radius: 10px;
+  }
+
+  .whyus_stat-number {
+    font-size: 27px;
+  }
+
+  .whyus_stat-label {
+    font-size: 8.5px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .whyus_section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .whyus_heading {
+    font-size: 30px;
+  }
+
+  .whyus_experience-card {
+    padding: 22px;
+  }
+
+  .whyus_experience-bottom {
+    font-size: 7px;
   }
 }

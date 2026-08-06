@@ -6,7 +6,7 @@ import WhyUs from "../Components/WhyUs";
 import Process from "../Components/Process";
 import Gallery from "../Components/Gallery";
 import "../Styles/home.css";
-
+import About from "./About";
 function Home() {
   return (
     <>
@@ -39,6 +39,7 @@ function Home() {
         </div>
       </section>
 
+      <About />
       <Services />
       <WhyUs />
       <Process />
