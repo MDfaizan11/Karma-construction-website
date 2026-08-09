@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from "react";
 import "../Styles/heroSlider.css";
 
-import slide1 from "../assets/985231165414152.jpg";
-import slide2 from "../assets/2533343537135598.jpg";
-import slide3 from "../assets/Bed wall design.jpg";
-import slide4 from "../assets/False Ceiling Designs 🔥🏠.jpg";
-import slide5 from "../assets/Master bedroom design- Designed by Mona Interiors_.jpg";
+import slide1 from "../assets/karma-construction-pop-false-ceiling-nagpur (1).jpg";
+import slide2 from "../assets/karma-construction-pop-false-ceiling-nagpur (2).jpg";
+import slide3 from "../assets/karma-construction-pop-false-ceiling-nagpur (3).jpg";
+import slide4 from "../assets/karma-construction-pop-false-ceiling-nagpur (4).jpg";
+import slide5 from "../assets/karma-construction-pop-false-ceiling-nagpur (5).jpg";
 
 // Each image gets its own position.
 // This helps keep the POP / false ceiling visible.

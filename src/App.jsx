@@ -6,6 +6,7 @@ import CursorFollower from "./Components/CursorFollower";
 import FloatingContact from "./Components/FloatingContact";
 import Footer from "./Components/Footer";
 import Header from "./Components/Header";
+import MainGallery from "./Pages/MainGallery";
 function App() {
   return (
     <>
@@ -15,6 +16,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/main_gallery" element={<MainGallery />} />
         </Routes>
         <FloatingContact />
         <Footer />

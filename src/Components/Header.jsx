@@ -1,86 +1,26 @@
-// import React, { useState } from "react";
-// import "../Styles/header.css";
-// import logo from "../assets/logo.png";
-// import { NavLink } from "react-router-dom";
-// function Header() {
-//   const [menuOpen, setMenuOpen] = useState(false);
-
-//   return (
-//     <header className="header_container">
-//       <div className="header_logo">
-//         <img src={logo} alt="Karma Construction" />
-//       </div>
-
-//       <nav className={`header_nav ${menuOpen ? "header_nav-open" : ""}`}>
-//         <ul className="header_nav-list">
-//           <li>
-//             <a href="/" onClick={() => setMenuOpen(false)}>
-//               Home
-//             </a>
-//           </li>
-//           <li>
-//             <a href="#about" onClick={() => setMenuOpen(false)}>
-//               About
-//             </a>
-//           </li>
-//           <li>
-//             <a href="#services" onClick={() => setMenuOpen(false)}>
-//               Services
-//             </a>
-//           </li>
-//           <li>
-//             <a href="/gallery" onClick={() => setMenuOpen(false)}>
-//               Gallery
-//             </a>
-//           </li>
-//           <li>
-//             <a href="/contact" onClick={() => setMenuOpen(false)}>
-//               Contact
-//             </a>
-//           </li>
-//         </ul>
-//       </nav>
-
-//       <button className="header_quote-btn header_quote-btn-desktop">
-//         Get Quote
-//       </button>
-
-//       <button
-//         className={`header_menu-toggle ${menuOpen ? "header_menu-toggle-open" : ""}`}
-//         aria-label="Toggle menu"
-//         onClick={() => setMenuOpen(!menuOpen)}
-//       >
-//         <span></span>
-//         <span></span>
-//         <span></span>
-//       </button>
-//     </header>
-//   );
-// }
-
-// export default Header;
 import React, { useEffect, useState } from "react";
 import "../Styles/header.css";
-import logo from "../assets/logo.png";
+import logo from "../assets/Karma-construction-logo.png";
+import { useNavigate, useLocation } from "react-router-dom";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const navItems = [
-    { name: "Home", id: "home" },
+    { name: "Home", path: "/" },
     { name: "About", id: "about" },
     { name: "Services", id: "services" },
-    { name: "Gallery", id: "gallery" },
-    { name: "Contact", id: "contact" },
+    { name: "Gallery", path: "/gallery" },
+    { name: "Contact", path: "/contact" },
   ];
 
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
 
     if (section) {
-      setActiveSection(id);
-
       section.scrollIntoView({
         behavior: "smooth",
         block: "start",
@@ -90,57 +30,29 @@ function Header() {
     setMenuOpen(false);
   };
 
-  /* =========================================
-     ACTIVE SECTION
-  ========================================= */
+  const handleNavigation = (item) => {
+    // Home and pages with paths
+    if (item.path) {
+      setMenuOpen(false);
+      navigate(item.path);
+      return;
+    }
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
+    // Sections on homepage
+    if (item.id) {
+      // If not already on homepage, go home first
+      if (location.pathname !== "/") {
+        navigate("/");
 
-      // Always Home when at the top
-      if (scrollPosition < 100) {
-        setActiveSection("home");
-        return;
+        // Wait for homepage to render
+        setTimeout(() => {
+          scrollToSection(item.id);
+        }, 100);
+      } else {
+        scrollToSection(item.id);
       }
-
-      const sections = navItems
-        .map((item) => {
-          const element = document.getElementById(item.id);
-
-          if (!element) return null;
-
-          return {
-            id: item.id,
-            top: element.getBoundingClientRect().top + window.scrollY,
-          };
-        })
-        .filter(Boolean);
-
-      /*
-        Find the last section that has
-        reached the top of the viewport.
-      */
-
-      let currentSection = "home";
-
-      sections.forEach((section) => {
-        if (scrollPosition >= section.top - 150) {
-          currentSection = section.id;
-        }
-      });
-
-      setActiveSection(currentSection);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+    }
+  };
 
   /* =========================================
      CLOSE MOBILE MENU ON RESIZE
@@ -164,26 +76,22 @@ function Header() {
     <header className="header">
       <div className="header_container">
         {/* Logo */}
-
         <button
           className="header_logo"
-          onClick={() => scrollToSection("home")}
+          onClick={() => navigate("/")}
           aria-label="Go to home"
         >
           <img src={logo} alt="Karma Construction" />
         </button>
 
         {/* Navigation */}
-
         <nav className={`header_nav ${menuOpen ? "header_nav-open" : ""}`}>
           <ul className="header_nav-list">
             {navItems.map((item) => (
-              <li key={item.id}>
+              <li key={item.name}>
                 <button
-                  className={`header_nav-link ${
-                    activeSection === item.id ? "header_nav-link-active" : ""
-                  }`}
-                  onClick={() => scrollToSection(item.id)}
+                  className="header_nav-link"
+                  onClick={() => handleNavigation(item)}
                 >
                   {item.name}
                 </button>
@@ -192,17 +100,15 @@ function Header() {
           </ul>
         </nav>
 
-        {/* Quote */}
-
+        {/* Get Quote */}
         <button
           className="header_quote-btn header_quote-btn-desktop"
-          onClick={() => scrollToSection("contact")}
+          onClick={() => handleNavigation({ id: "contact" })}
         >
           Get Quote
         </button>
 
         {/* Hamburger */}
-
         <button
           className={`header_menu-toggle ${
             menuOpen ? "header_menu-toggle-open" : ""

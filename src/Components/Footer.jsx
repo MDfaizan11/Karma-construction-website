@@ -1,7 +1,6 @@
 import React from "react";
 import "../Styles/footer.css";
-
-import logo from "../assets/ChatGPT Image Aug 9, 2026, 09_38_23 AM.png";
+import logo from "../assets/Karma-construction-logo.png";
 
 function Footer() {
   const whatsappNumber = "+919373425463"; // Replace with your WhatsApp number

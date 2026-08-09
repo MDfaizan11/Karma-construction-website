@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import "../Styles/gallery.css";
 
-import g1 from "../assets/985231165414152.jpg";
-import g2 from "../assets/2533343537135598.jpg";
-import g3 from "../assets/Bed wall design.jpg";
-import g4 from "../assets/False Ceiling Designs 🔥🏠.jpg";
-import g5 from "../assets/Master bedroom design- Designed by Mona Interiors_.jpg";
+import g1 from "../assets/karma-construction-pop-false-ceiling-nagpur (1).jpg";
+import g2 from "../assets/karma-construction-pop-false-ceiling-nagpur (2).jpg";
+import g3 from "../assets/karma-construction-pop-false-ceiling-nagpur (3).jpg";
+import g4 from "../assets/karma-construction-pop-false-ceiling-nagpur (4).jpg";
+import g5 from "../assets/karma-construction-pop-false-ceiling-nagpur (5).jpg";
+import { NavLink } from "react-router-dom";
 
 const galleryItems = [
   {
@@ -142,10 +143,10 @@ function Gallery() {
 
         {/* EXPLORE MORE */}
         <div className="gallery_explore">
-          <a href="#contact" className="gallery_explore-btn">
+          <NavLink to="/main_gallery" className="gallery_explore-btn">
             <span>Explore More Projects</span>
             <span className="gallery_explore-arrow">↗</span>
-          </a>
+          </NavLink>
         </div>
 
         {/* FOOTER */}

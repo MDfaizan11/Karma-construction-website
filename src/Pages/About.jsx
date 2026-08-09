@@ -1,8 +1,8 @@
 import React from "react";
 import "../Styles/about.css";
 
-import aboutImage from "../assets/985231165414152.jpg";
-import Admin_img from "../assets/Picsart_24-01-02_12-46-57-069.jpg.jpeg";
+import aboutImage from "../assets/karma-construction-pop-false-ceiling-nagpur (1).jpg";
+import Admin_img from "../assets/Owner.jpeg";
 function About() {
   return (
     <section className="about_section" id="about">

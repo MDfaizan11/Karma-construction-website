@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import "../Styles/services.css";
 
-import g1 from "../assets/985231165414152.jpg";
-import g2 from "../assets/2533343537135598.jpg";
-import g3 from "../assets/Bed wall design.jpg";
-import g4 from "../assets/False Ceiling Designs 🔥🏠.jpg";
-import g5 from "../assets/Master bedroom design- Designed by Mona Interiors_.jpg";
-import pvcCeiling from "../assets/Modern Luxury Bedroom Design _ Black and Beige Aesthetic _Chic Master Suite.jpg";
+import g1 from "../assets/karma-construction-pop-false-ceiling-nagpur (1).jpg";
+import g2 from "../assets/karma-construction-pop-false-ceiling-nagpur (2).jpg";
+import g3 from "../assets/karma-construction-pop-false-ceiling-nagpur (7).jpg";
+import g4 from "../assets/karma-construction-pop-false-ceiling-nagpur (4).jpg";
+import g5 from "../assets/karma-construction-pop-false-ceiling-nagpur (5).jpg";
+import pvcCeiling from "../assets/karma-construction-pop-false-ceiling-nagpur (8).jpg";
 
 const servicesData = [
   {
