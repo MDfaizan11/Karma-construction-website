@@ -14,7 +14,7 @@ function Home() {
         <HeroSlider />
         <div className="home_hero-overlay"></div>
 
-        <Header />
+        {/* <Header /> */}
 
         <div className="home_hero-content">
           <span className="home_hero-badge">Fast and Reliable</span>
@@ -39,8 +39,8 @@ function Home() {
         </div>
       </section>
 
-      <About />
-      <Services />
+      <About id="about" />
+      <Services  id="services" />
       <WhyUs />
       <Process />
       <Gallery />

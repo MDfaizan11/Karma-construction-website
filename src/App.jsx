@@ -3,15 +3,21 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import CursorFollower from "./Components/CursorFollower";
+import FloatingContact from "./Components/FloatingContact";
+import Footer from "./Components/Footer";
+import Header from "./Components/Header";
 function App() {
   return (
     <>
       <BrowserRouter>
+        <Header />
         <CursorFollower />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
         </Routes>
+        <FloatingContact />
+        <Footer />
       </BrowserRouter>
     </>
   );

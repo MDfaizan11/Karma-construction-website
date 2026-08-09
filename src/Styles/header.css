@@ -1,4 +1,4 @@
-.header_container {
+/* .header_container {
   position: absolute;
   top: 24px;
   left: 50%;
@@ -145,5 +145,405 @@
   .header_nav-list li a {
     display: block;
     font-size: 16px;
+  }
+} */
+
+/* =========================================
+   HEADER
+========================================= */
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  z-index: 9999;
+
+  pointer-events: none;
+}
+
+.header_container {
+  position: relative;
+
+  top: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: calc(100% - 48px);
+  max-width: 1300px;
+
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 26px;
+
+  border-radius: 100px;
+
+  background: rgba(46, 42, 36, 0.35);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-sizing: border-box;
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.header_logo {
+  display: flex;
+  align-items: center;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.header_logo img {
+  height: 34px;
+  width: auto;
+
+  display: block;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.header_nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header_nav-list {
+  display: flex;
+  align-items: center;
+
+  gap: 36px;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.header_nav-list li {
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   NAV LINKS
+========================================= */
+
+.header_nav-link {
+  position: relative;
+
+  padding: 6px 0;
+
+  border: none;
+  background: transparent;
+
+  color: #fff;
+
+  font-family: inherit;
+
+  font-size: 14.5px;
+  font-weight: 500;
+
+  opacity: 0.92;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+/* Hover */
+
+.header_nav-link:hover {
+  color: #d1a15a;
+  opacity: 1;
+}
+
+/* Underline */
+
+.header_nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 2px;
+
+  border-radius: 10px;
+
+  background: #b8863e;
+
+  transition: width 0.25s ease;
+}
+
+/* Hover underline */
+
+.header_nav-link:hover::after {
+  width: 100%;
+}
+
+/* ONLY ACTIVE LINK */
+
+.header_nav-link-active {
+  color: #d1a15a;
+  opacity: 1;
+}
+
+.header_nav-link-active::after {
+  width: 100%;
+}
+/* =========================================
+   QUOTE BUTTON
+========================================= */
+
+.header_quote-btn {
+  background: #b8863e;
+
+  color: #fff;
+
+  font-family: inherit;
+
+  font-weight: 700;
+  font-size: 14px;
+
+  padding: 10px 24px;
+
+  border: none;
+  border-radius: 100px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.header_quote-btn:hover {
+  background: #96692b;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(150, 105, 43, 0.3);
+}
+
+.header_menu-toggle {
+  display: none;
+
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 3px;
+
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  z-index: 40;
+}
+
+.header_menu-toggle span {
+  display: block;
+
+  height: 2px;
+  width: 100%;
+
+  background: #fff;
+
+  border-radius: 2px;
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* Hamburger → X */
+
+.header_menu-toggle-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header_menu-toggle-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.header_menu-toggle-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   SMOOTH SCROLL
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 860px) {
+  .header_container {
+    top: 18px;
+
+    width: calc(100% - 32px);
+
+    padding: 13px 18px;
+
+    min-height: 58px;
+  }
+
+  .header_quote-btn-desktop {
+    display: none;
+  }
+
+  .header_menu-toggle {
+    display: flex;
+  }
+
+  /* Mobile dropdown */
+
+  .header_nav {
+    position: absolute;
+
+    top: 76px;
+
+    left: 0;
+    right: 0;
+
+    margin: 0 24px;
+
+    display: block;
+
+    padding: 24px;
+
+    background: rgba(46, 42, 36, 0.96);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    transform: translateY(-20px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .header_nav-open {
+    transform: translateY(0);
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+  }
+
+  /* Mobile list */
+
+  .header_nav-list {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    width: 100%;
+  }
+
+  .header_nav-list li {
+    width: 100%;
+  }
+
+  /* Mobile links */
+
+  .header_nav-link {
+    display: block;
+
+    width: 100%;
+
+    padding: 12px 4px;
+
+    text-align: left;
+
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .header_container {
+    top: 14px;
+
+    width: calc(100% - 24px);
+
+    padding: 12px 16px;
+  }
+
+  .header_logo img {
+    height: 30px;
+  }
+
+  .header_nav {
+    top: 70px;
+
+    margin: 0 12px;
+
+    padding: 20px;
   }
 }
