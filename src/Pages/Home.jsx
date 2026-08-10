@@ -7,6 +7,7 @@ import Process from "../Components/Process";
 import Gallery from "../Components/Gallery";
 import "../Styles/home.css";
 import About from "./About";
+import ScrollToTop from "../Components/ScrollToTop";
 function Home() {
   return (
     <>
@@ -29,9 +30,15 @@ function Home() {
             vision to life with creativity, precision, and passion.
           </p>
           <div className="home_hero-actions">
-            <button className="home_quote-btn-large">
+            <a
+              href="https://wa.me/919373425463?text=Hello%2C%20I%20would%20like%20to%20book%20a%20free%20consultation%20for%20false%20ceiling%20and%20interior%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="home_quote-btn-large"
+            >
               Book a Free Consultation
-            </button>
+            </a>
+
             <a href="#gallery" className="home_explore-link">
               Explore Our Work
             </a>
@@ -40,10 +47,11 @@ function Home() {
       </section>
 
       <About id="about" />
-      <Services  id="services" />
+      <Services id="services" />
       <WhyUs />
       <Process />
       <Gallery />
+      <ScrollToTop />
     </>
   );
 }

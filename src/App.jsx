@@ -7,10 +7,12 @@ import FloatingContact from "./Components/FloatingContact";
 import Footer from "./Components/Footer";
 import Header from "./Components/Header";
 import MainGallery from "./Pages/MainGallery";
+import ScrollToTop from "./Components/ScrollToTop1";
 function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop />
         <Header />
         <CursorFollower />
         <Routes>
@@ -19,7 +21,7 @@ function App() {
           <Route path="/main_gallery" element={<MainGallery />} />
         </Routes>
         <FloatingContact />
-        <Footer />
+        <Footer id="footer" />
       </BrowserRouter>
     </>
   );

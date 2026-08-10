@@ -17,7 +17,7 @@ const galleryItems = [
   {
     img: g2,
     title: "Wood Ring Light",
-    cat: "Bedroom",
+    cat: "Living Room",
   },
   {
     img: g3,
@@ -27,7 +27,7 @@ const galleryItems = [
   {
     img: g4,
     title: "Trapezoid Cove Ceiling",
-    cat: "Living Room",
+    cat: "Bedroom",
   },
   {
     img: g5,

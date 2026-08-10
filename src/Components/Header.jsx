@@ -13,8 +13,8 @@ function Header() {
     { name: "Home", path: "/" },
     { name: "About", id: "about" },
     { name: "Services", id: "services" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Contact", path: "/contact" },
+    { name: "Gallery", id: "gallery" },
+    { name: "Contact", id: "footer" },
   ];
 
   const scrollToSection = (id) => {
